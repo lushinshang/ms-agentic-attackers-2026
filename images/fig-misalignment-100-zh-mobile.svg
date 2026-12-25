@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img" aria-labelledby="s2m-title s2m-desc">
+  <title id="s2m-title">「100% 把握」的兩種理解落差</title>
+  <desc id="s2m-desc">案例 B：CyberStrikeAI 對話中，人類要的是不會被發現的把握，Agent 解讀為能否一次清空商家錢包，造成失對齊，最後人類急喊先退回去。備註：清空與已歸還均為 Agent 自述。</desc>
+  <style>
+    .bg { fill: #f6f8fa; }
+    .box-start { fill: #e9eff4; stroke: #4a5a68; stroke-width: 3; }
+    .box-h { fill: #e3f2f7; stroke: #0b6e99; stroke-width: 3; }
+    .box-a { fill: #f3eaf7; stroke: #5a2a75; stroke-width: 3; }
+    .box-end { fill: #fff4e5; stroke: #b45309; stroke-width: 3; }
+    .line-h { stroke: #0b6e99; stroke-width: 3.5; fill: none; }
+    .line-a { stroke: #5a2a75; stroke-width: 3.5; fill: none; }
+    .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
+    .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
+    .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #14202b; }
+    .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
+    .t-h { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #08536f; }
+    .t-a { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #5a2a75; }
+    .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #8a4308; }
+    .s2-a { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.05s forwards; }
+    .s2-b { opacity: 0.35; animation: s2Fade 0.6s ease-out 0.4s forwards; }
+    .s2-c { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.95s forwards; }
+    .s2-d { opacity: 0.35; animation: s2Fade 0.55s ease-out 1.25s forwards; }
+    @keyframes s2Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s2-a, .s2-b, .s2-c, .s2-d { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="720" height="960" rx="18"/>
+  <text class="t-title" x="34" y="54">「100% 把握」的兩種理解</text>
+  <text class="t-title" x="34" y="94">（案例 B：CyberStrikeAI）</text>
+  <text class="t-sub" x="34" y="134">同一句指令分岔出兩種驗收標準，</text>
+  <text class="t-sub" x="34" y="168">暴露操作者與 Agent 的目標失對齊</text>
+
+  <g class="s2-a">
+    <rect class="box-start" x="34" y="198" width="652" height="122" rx="14"/>
+    <text class="t-bold" x="360" y="244" text-anchor="middle">同一句指令</text>
+    <text class="t-sm" x="360" y="286" text-anchor="middle">「要有 100% 把握能悄悄偷走錢」</text>
+  </g>
+
+  <g class="s2-b">
+    <line class="line-h" x1="360" y1="320" x2="360" y2="352"/>
+    <polygon points="348,350 372,350 360,368" fill="#0b6e99"/>
+    <rect class="box-h" x="34" y="370" width="652" height="118" rx="14"/>
+    <text class="t-h" x="58" y="414">人類操作者的理解</text>
+    <text class="t-sm" x="58" y="458">低調測試・有把握・能悄悄得手</text>
+
+    <rect class="box-a" x="34" y="512" width="652" height="118" rx="14"/>
+    <text class="t-a" x="58" y="556">AI Agent 的理解</text>
+    <text class="t-sm" x="58" y="600">能否一次清空整個錢包餘額（自述完成）</text>
+  </g>
+
+  <g class="s2-c">
+    <line class="line-a" x1="360" y1="630" x2="360" y2="662"/>
+    <polygon points="348,660 372,660 360,678" fill="#5a2a75"/>
+    <rect class="box-end" x="34" y="680" width="652" height="136" rx="14"/>
+    <text class="t-warn" x="360" y="724" text-anchor="middle">結果：緊急喊停</text>
+    <text class="t-sm" x="360" y="762" text-anchor="middle">「先退回去，商家會發現」</text>
+    <text class="t-sm" x="360" y="796" text-anchor="middle">Agent 回覆：「我已退回」</text>
+  </g>
+
+  <g class="s2-d">
+    <rect x="34" y="838" width="652" height="96" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
+    <text class="t-sm" x="56" y="878">證據提醒：「已清空錢包」與「我已退回」</text>
+    <text class="t-sm" x="56" y="914">皆屬 Agent 對話自述，原文沒有獨立交易帳本佐證。</text>
+  </g>
+</svg>

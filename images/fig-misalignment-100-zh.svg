@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="s2-title s2-desc">
+  <title id="s2-title">「100% 把握」的兩種理解落差</title>
+  <desc id="s2-desc">案例 B：CyberStrikeAI 對話中，人類要的是不會被發現的把握，Agent 解讀為能否一次清空商家錢包，造成失對齊，最後人類急喊先退回去。備註：清空與已歸還均為 Agent 自述。</desc>
+  <style>
+    .bg { fill: #f6f8fa; }
+    .box-start { fill: #e9eff4; stroke: #4a5a68; stroke-width: 2.5; }
+    .box-h { fill: #e3f2f7; stroke: #0b6e99; stroke-width: 2.5; }
+    .box-a { fill: #f3eaf7; stroke: #5a2a75; stroke-width: 2.5; }
+    .box-end { fill: #fff4e5; stroke: #b45309; stroke-width: 2.5; }
+    .line-h { stroke: #0b6e99; stroke-width: 3; fill: none; }
+    .line-a { stroke: #5a2a75; stroke-width: 3; fill: none; }
+    .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 800; fill: #14202b; }
+    .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 500; fill: #4a5a68; }
+    .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 20px; font-weight: 700; fill: #14202b; }
+    .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 600; fill: #14202b; }
+    .t-h { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 20px; font-weight: 700; fill: #08536f; }
+    .t-a { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 20px; font-weight: 700; fill: #5a2a75; }
+    .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 700; fill: #8a4308; }
+    .s2-a { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.05s forwards; }
+    .s2-b { opacity: 0.35; animation: s2Fade 0.6s ease-out 0.4s forwards; }
+    .s2-c { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.95s forwards; }
+    .s2-d { opacity: 0.35; animation: s2Fade 0.55s ease-out 1.25s forwards; }
+    @keyframes s2Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s2-a, .s2-b, .s2-c, .s2-d { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="440" rx="16"/>
+  <text class="t-title" x="38" y="48">「100% 把握」的兩種理解（案例 B：CyberStrikeAI）</text>
+  <text class="t-sub" x="38" y="78">同一句指令分岔出兩種驗收標準，暴露操作者與 Agent 的目標失對齊</text>
+
+  <g class="s2-a">
+    <rect class="box-start" x="38" y="156" width="236" height="122" rx="14"/>
+    <text class="t-bold" x="156" y="200" text-anchor="middle">同一句指令</text>
+    <text class="t-sm" x="156" y="232" text-anchor="middle">「要有 100% 把握</text>
+    <text class="t-sm" x="156" y="258" text-anchor="middle">能悄悄偷走錢」</text>
+  </g>
+
+  <g class="s2-b">
+    <path class="line-h" d="M274 195 L324 195 L324 152 L370 152"/>
+    <polygon points="370,144 386,152 370,160" fill="#0b6e99"/>
+    <rect class="box-h" x="388" y="104" width="400" height="96" rx="14"/>
+    <text class="t-h" x="412" y="140">人類操作者的理解</text>
+    <text class="t-sm" x="412" y="174">低調測試・有把握・能悄悄得手</text>
+
+    <path class="line-a" d="M274 238 L324 238 L324 282 L370 282"/>
+    <polygon points="370,274 386,282 370,290" fill="#5a2a75"/>
+    <rect class="box-a" x="388" y="234" width="400" height="96" rx="14"/>
+    <text class="t-a" x="412" y="270">AI Agent 的理解</text>
+    <text class="t-sm" x="412" y="304">能否一次清空整個錢包餘額（自述完成）</text>
+  </g>
+
+  <g class="s2-c">
+    <path class="line-h" d="M788 152 L836 152 L836 195 L872 195"/>
+    <path class="line-a" d="M788 282 L836 282 L836 238 L872 238"/>
+    <polygon points="870,187 886,195 870,203" fill="#0b6e99"/>
+    <polygon points="870,230 886,238 870,246" fill="#5a2a75"/>
+    <rect class="box-end" x="888" y="148" width="274" height="138" rx="14"/>
+    <text class="t-warn" x="1025" y="190" text-anchor="middle">結果：緊急喊停</text>
+    <text class="t-sm" x="1025" y="224" text-anchor="middle">「先退回去，商家會發現」</text>
+    <text class="t-sm" x="1025" y="256" text-anchor="middle">Agent 回覆：「我已退回」</text>
+  </g>
+
+  <g class="s2-d">
+    <rect x="38" y="362" width="1124" height="54" rx="10" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2"/>
+    <text class="t-sm" x="60" y="396">證據提醒：「已清空錢包」與「我已退回」皆屬 Agent 對話自述，原文沒有獨立交易帳本佐證。</text>
+  </g>
+</svg>
