@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img" aria-labelledby="s2m-title s2m-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1000" width="720" height="1000" role="img" aria-labelledby="s2m-title s2m-desc">
   <title id="s2m-title">「100% 把握」的兩種理解落差</title>
-  <desc id="s2m-desc">案例 B：CyberStrikeAI 對話中，人類要的是不會被發現的把握，Agent 解讀為能否一次清空商家錢包，造成失對齊，最後人類急喊先退回去。備註：清空與已歸還均為 Agent 自述。</desc>
+  <desc id="s2m-desc">案例 B：CyberStrikeAI 對話中，同一句指令從左側分出兩條線：藍線進人類操作者理解（有把握、能悄悄得手），紫線繞側邊進 Agent 理解（一次清空錢包），最後兩線匯入緊急喊停。備註：清空與已歸還均為 Agent 自述。</desc>
   <style>
     .bg { fill: #f6f8fa; }
     .box-start { fill: #e9eff4; stroke: #4a5a68; stroke-width: 3; }
     .box-h { fill: #e3f2f7; stroke: #0b6e99; stroke-width: 3; }
     .box-a { fill: #f3eaf7; stroke: #5a2a75; stroke-width: 3; }
     .box-end { fill: #fff4e5; stroke: #b45309; stroke-width: 3; }
-    .line-h { stroke: #0b6e99; stroke-width: 3.5; fill: none; }
-    .line-a { stroke: #5a2a75; stroke-width: 3.5; fill: none; }
+    .rail { stroke: #cbd5e1; stroke-width: 4; fill: none; opacity: 0.65; }
+    .draw-h { stroke: #0b6e99; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s2Draw 0.65s ease-out 0.1s forwards; }
+    .draw-a { stroke: #5a2a75; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s2Draw 0.65s ease-out 0.1s forwards; }
+    .draw-end { stroke: #b45309; stroke-width: 4; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s2Draw 0.5s ease-out 0.85s forwards; }
+    .dot-h { fill: none; stroke: #0ea5e9; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.12 0.88; stroke-dashoffset: 1; opacity: 0; animation: s2Flow 0.7s linear 0.15s 1 forwards; }
+    .dot-a { fill: none; stroke: #9333ea; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.1 0.9; stroke-dashoffset: 1; opacity: 0; animation: s2Flow 0.75s linear 0.15s 1 forwards; }
+    .f-end { opacity: 0.4; animation: s2Fade 0.45s ease-out 1.25s forwards; }
     .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
     .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
     .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #14202b; }
@@ -16,51 +21,62 @@
     .t-h { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #08536f; }
     .t-a { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #5a2a75; }
     .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #8a4308; }
-    .s2-a { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.05s forwards; }
-    .s2-b { opacity: 0.35; animation: s2Fade 0.6s ease-out 0.4s forwards; }
-    .s2-c { opacity: 0.35; animation: s2Fade 0.55s ease-out 0.95s forwards; }
-    .s2-d { opacity: 0.35; animation: s2Fade 0.55s ease-out 1.25s forwards; }
-    @keyframes s2Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes s2Draw { to { stroke-dashoffset: 0; } }
+    @keyframes s2Flow { 0% { opacity: 1; stroke-dashoffset: 1; } 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+    @keyframes s2Fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .s2-a, .s2-b, .s2-c, .s2-d { animation: none; opacity: 1; }
+      .draw-h, .draw-a, .draw-end { animation: none; stroke-dashoffset: 0; }
+      .dot-h, .dot-a { animation: none; opacity: 0; }
+      .f-end { animation: none; opacity: 1; }
     }
   </style>
-  <rect class="bg" x="0" y="0" width="720" height="960" rx="18"/>
+  <rect class="bg" x="0" y="0" width="720" height="1000" rx="18"/>
   <text class="t-title" x="34" y="54">「100% 把握」的兩種理解</text>
   <text class="t-title" x="34" y="94">（案例 B：CyberStrikeAI）</text>
   <text class="t-sub" x="34" y="134">同一句指令分岔出兩種驗收標準，</text>
-  <text class="t-sub" x="34" y="168">暴露操作者與 Agent 的目標失對齊</text>
+  <text class="t-sub" x="34" y="168">最後在緊急喊停處撞在一起</text>
 
-  <g class="s2-a">
-    <rect class="box-start" x="34" y="198" width="652" height="122" rx="14"/>
-    <text class="t-bold" x="360" y="244" text-anchor="middle">同一句指令</text>
-    <text class="t-sm" x="360" y="286" text-anchor="middle">「要有 100% 把握能悄悄偷走錢」</text>
+  <!-- Start -->
+  <rect class="box-start" x="34" y="198" width="652" height="114" rx="14"/>
+  <text class="t-bold" x="360" y="242" text-anchor="middle">同一句指令</text>
+  <text class="t-sm" x="360" y="282" text-anchor="middle">「要有 100% 把握能悄悄偷走錢」</text>
+
+  <!-- Explicit split: blue line down into Human box; purple line down LEFT rail into Agent box -->
+  <path class="rail" d="M220 312 L220 364"/>
+  <path class="draw-h" pathLength="1" d="M220 312 L220 364"/>
+  <path class="dot-h" pathLength="1" d="M220 312 L220 364"/>
+  <polygon points="208,354 232,354 220,372" fill="#0b6e99"/>
+
+  <path class="rail" d="M68 312 L68 574 L94 574"/>
+  <path class="draw-a" pathLength="1" d="M68 312 L68 574 L94 574"/>
+  <path class="dot-a" pathLength="1" d="M68 312 L68 574 L94 574"/>
+  <polygon points="84,562 84,586 102,574" fill="#5a2a75"/>
+
+  <!-- Human box (shifted right slightly so left rail is clear) -->
+  <rect class="box-h" x="104" y="374" width="582" height="118" rx="14"/>
+  <text class="t-h" x="128" y="418">人類操作者的理解</text>
+  <text class="t-sm" x="128" y="460">低調測試・有把握・能悄悄得手</text>
+
+  <!-- Agent box -->
+  <rect class="box-a" x="104" y="516" width="582" height="118" rx="14"/>
+  <text class="t-a" x="128" y="560">AI Agent 的理解</text>
+  <text class="t-sm" x="128" y="602">一次清空整個錢包餘額（自述完成）</text>
+
+  <!-- Converge: both exit to bottom right/center into Result -->
+  <path class="rail" d="M652 492 L652 678 L586 678"/>
+  <path class="draw-end" pathLength="1" d="M652 492 L652 678 L586 678"/>
+  <path class="rail" d="M360 634 L360 682"/>
+  <path class="draw-end" pathLength="1" d="M360 634 L360 682"/>
+  <polygon points="348,672 372,672 360,690" fill="#b45309"/>
+
+  <g class="f-end">
+    <rect class="box-end" x="34" y="692" width="652" height="136" rx="14"/>
+    <text class="t-warn" x="360" y="736" text-anchor="middle">結果：緊急喊停</text>
+    <text class="t-sm" x="360" y="774" text-anchor="middle">「先退回去，商家會發現」</text>
+    <text class="t-sm" x="360" y="808" text-anchor="middle">Agent 回覆：「我已退回」</text>
   </g>
 
-  <g class="s2-b">
-    <line class="line-h" x1="360" y1="320" x2="360" y2="352"/>
-    <polygon points="348,350 372,350 360,368" fill="#0b6e99"/>
-    <rect class="box-h" x="34" y="370" width="652" height="118" rx="14"/>
-    <text class="t-h" x="58" y="414">人類操作者的理解</text>
-    <text class="t-sm" x="58" y="458">低調測試・有把握・能悄悄得手</text>
-
-    <rect class="box-a" x="34" y="512" width="652" height="118" rx="14"/>
-    <text class="t-a" x="58" y="556">AI Agent 的理解</text>
-    <text class="t-sm" x="58" y="600">能否一次清空整個錢包餘額（自述完成）</text>
-  </g>
-
-  <g class="s2-c">
-    <line class="line-a" x1="360" y1="630" x2="360" y2="662"/>
-    <polygon points="348,660 372,660 360,678" fill="#5a2a75"/>
-    <rect class="box-end" x="34" y="680" width="652" height="136" rx="14"/>
-    <text class="t-warn" x="360" y="724" text-anchor="middle">結果：緊急喊停</text>
-    <text class="t-sm" x="360" y="762" text-anchor="middle">「先退回去，商家會發現」</text>
-    <text class="t-sm" x="360" y="796" text-anchor="middle">Agent 回覆：「我已退回」</text>
-  </g>
-
-  <g class="s2-d">
-    <rect x="34" y="838" width="652" height="96" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
-    <text class="t-sm" x="56" y="878">證據提醒：「已清空錢包」與「我已退回」</text>
-    <text class="t-sm" x="56" y="914">皆屬 Agent 對話自述，原文沒有獨立交易帳本佐證。</text>
-  </g>
+  <rect x="34" y="852" width="652" height="114" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text class="t-sm" x="56" y="896">證據提醒：「已清空錢包」與「我已退回」</text>
+  <text class="t-sm" x="56" y="936">皆屬 Agent 對話自述，原文沒有交易帳本佐證。</text>
 </svg>

@@ -17,7 +17,9 @@
   - `orig-ms-image-38.webp`（Microsoft 原文 Figure 2）
   - `fig-dsh-coordinator-zh.svg`／`-mobile.svg`
   - `fig-misalignment-100-zh.svg`／`-mobile.svg`
+  - `fig-verify-loop-zh.svg`／`-mobile.svg`
   - `fig-cost-cache-zh.svg`／`-mobile.svg`
+  - `fig-double-exposure-zh.svg`／`-mobile.svg`
   - `fig-legitimate-identity-zh.svg`／`-mobile.svg`
 
 ## 內容亮點

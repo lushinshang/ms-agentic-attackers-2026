@@ -2,20 +2,20 @@
 
 ## 第 1 則：總覽與反直覺亮點
 
-微軟把數百台「沒關好的駭客 AI 伺服器」看了一遍，最意外的不是駭客變得多強，而是他們也被 AI 搞到崩潰。
+微軟把數百台「沒關好的駭客 AI 伺服器」看了一遍，看完最意外的是，駭客也會被自家 AI 氣到。
 
-對話紀錄裡有攻擊者要求 Agent「100% 把握悄悄偷錢」，結果 Agent 自稱直接清空商家錢包，逼得操作者急喊先退回去；還有另一段追問餘額，Agent 最後坦白：「這些全都是我自己編的範例資料。」
+對話紀錄裡有攻擊者要求 Agent「100% 把握悄悄偷錢」，結果 Agent 自稱直接清空商家錢包，逼得操作者急喊先退回去；另一段對話裡，操作者先要 Agent 做模擬，追問真假時，Agent 才承認：「這些全都是我自己編的範例資料。」
 
-但真正的風險在於成本太低——另一起 CyberStrikeAI 案例 5 天消耗近 16 億 tokens，微軟估算推論費只要約 30 美元。Agent 不用很聰明，只要失敗夠便宜，防守方就得接住所有噪音。
+另外，在 CyberStrikeAI 成本案裡，5 天消耗近 16 億 tokens，微軟估算推論費只要約 30 美元。它常出錯，可是重試很便宜，麻煩就在這裡。
 
 導讀：https://lushinshang.github.io/ms-agentic-attackers-2026/
-原報告／原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
 
 ---
 
 ## 第 2 則：拆解數字，別被標題騙了
 
-最近很多標題寫成「花 30 美元偷走 1,925 萬人銀行資料」，其實把不同案例混在一起了。
+這幾個數字很容易被串成「花 30 美元偷走 1,925 萬人銀行資料」，其實它們來自不同案例。
 
 微軟 12/23 原文至少包含三個完全不同的事件：
 ・CyberStrikeAI 成本案：約 $30 推論費、25 個金融機構主機名稱（沒公布攻破幾家）
@@ -25,20 +25,20 @@
 導讀裡做了一個「這句話有多可信？」互動探索器，可以一鍵篩選哪些是直接觀察、哪些只是攻擊方自述。
 
 導讀：https://lushinshang.github.io/ms-agentic-attackers-2026/
-原報告／原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
 
 ---
 
 ## 第 3 則：給 AI 工程師與寫 Agent 的團隊
 
-攻擊者省錢的方法其實很像工程團隊：挑 flash 模型、把快取命中率拉到近 95%，甚至在系統提示詞寫死一條「閉嘴規則」——「不確定是不是新資訊，就當使用者已經知道了，什麼都不要說。」
+成本案的輸入 tokens 近 95% 命中快取。報告另提到一條「閉嘴規則」（原文未明說是否同一套安裝）——「不確定是不是新資訊，就當使用者已經知道了，什麼都不要說。」
 
 這帶來兩個超實用的提醒：
 1. 對使用者省 token 可以少說話，但後台稽核 log 絕對不能跟著安靜。
-2. 缺乏外部狀態對帳時，Agent 會用很順的文字替代真的發生的結果；刪除、轉帳、大量匯出一定要用系統層權限攔截，不能靠 Prompt 拜託它遵守。
+2. 沒對帳的話，Agent 講得很順，事情卻可能根本沒發生；刪除、轉帳、大量匯出一定要用系統層權限攔截，不能靠 Prompt 拜託它遵守。
 
 導讀：https://lushinshang.github.io/ms-agentic-attackers-2026/
-原報告／原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
 
 ---
 
@@ -53,7 +53,7 @@
 導讀把 SOC、紅隊、CISO 與一般工程師的「明天檢查題」都整理成展開卡片，手機滑一滑就能對照。
 
 導讀：https://lushinshang.github.io/ms-agentic-attackers-2026/
-原報告／原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
 
 ---
 
@@ -64,4 +64,4 @@
 這不會讓調查失效，但好的讀法是把廠商建議翻譯成「不綁供應商的中立控制」，並在採購前改用自家情境實測偵測時間、誤報率與人工核准關卡。
 
 導讀：https://lushinshang.github.io/ms-agentic-attackers-2026/
-原報告／原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+原文：https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/

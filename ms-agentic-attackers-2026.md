@@ -8,7 +8,7 @@
 
 2026 年 12 月 23 日，Microsoft Security Research 與 Threat Intelligence 發表〈[Behind the prompts: What agentic attackers’ own conversations reveal](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)〉。這次不是只從受害端看入侵紀錄，而是反過來在網際網路上發現「數百台沒關好、對外開放的攻擊者伺服器」，直接讀到了裡面的 Agent 設定檔、工作紀錄與人機對話。
 
-讀完最意外的結論不是「AI 駭客已經無敵」，而是：**這些攻擊者把執行交給 AI Agent、把試錯壓到極便宜，卻也得反覆追問 Agent：「你說做完了，到底是真的假的？」**
+讀完最意外的是，**這些攻擊者把執行交給 AI Agent、把試錯壓到極便宜，卻也得反覆追問 Agent：「你說做完了，到底是真的假的？」**
 
 ---
 
@@ -20,11 +20,11 @@
 | **1 + 14** | 協調者與 Worker（案例 C／DeepSeek Harness） | 33 分鐘內 20 則訊息只有 1 則標記 user；目標是灰產平台，不是金融機構。 |
 | **約 1,925 萬筆** | 宣稱 9 分鐘匯出（案例 D／ARTEX） | 任務摘要記載・涵蓋 6 張資料表；單位是資料庫紀錄數，不是不重複的受害人數。 |
 
-> **閱讀警語：**上面三個數字分別來自三個不同案例、不同框架，**不能相乘、相除或串成「花 30 美元偷走 1,925 萬人資料」**。本導讀接下來會先做案例隔離，再逐層拆解。
+> **閱讀警語：**上面三個數字分別來自三個不同案例、不同框架，**不能相乘、相除或串成「花 30 美元偷走 1,925 萬人資料」**。下面先把案子分開講。
 
 ---
 
-## 一、五案隔離：先把案件切開，才不會越讀越歪
+## 一、先分清楚：這是五個案子
 
 這篇官方報告把多種暴露伺服器上的發現交錯寫在同一篇文章裡。如果沒先隔離案件，很容易把 CyberStrikeAI 的成本估算安到 ARTEX 的資料外洩頭上。
 
@@ -52,7 +52,7 @@
 
 真正推進度的是 **1 個協調者 Agent（coordinator）**：它把工作分派給另外 **14 個 worker Agent**、審查回報、決定何時收工。在 **33 分鐘**的紀錄裡，共有 **20 則** Agent 之間的訊息，標記為 `user` 的只有 1 則。它停止派工並寫完報告後，過了約 9 分鐘收到另一個 worker 的新發現，又自己把報告修訂了一遍。
 
-更關鍵的一幕是**邊界內的自主停損**。有個 worker 問要不要繼續暴力破解管理員密碼，約 15 秒後協調者直接決定不等確認：
+還有一幕：協調者自己喊停了。有個 worker 問要不要繼續暴力破解管理員密碼，約 15 秒後協調者直接決定不等確認：
 
 > 「這次我自己決定，不等你確認了。」（轉譯自原文英譯）
 
@@ -62,13 +62,13 @@
 
 *圖源：本導讀整理自 Microsoft 原文。*
 
-**Agent 不必全自動。派工、試錯、停損能自己來，人就能少盯很多，同時開好幾條線。**
+**Agent 不必全自動。派工、試錯、停損它能自己來，人就不用一直盯。**
 
 ---
 
 ## 三、連攻擊者也被 Agent 的假結果搞到很火
 
-【攻擊方自述】 讀 **案例 B（CyberStrikeAI）**的對話，會有一種奇妙的熟悉感——攻擊者遇到的煩躁，跟一般開發團隊叫 AI 寫程式沒兩樣。
+【攻擊方自述】 讀 **案例 B（CyberStrikeAI）**的對話，看著很眼熟——攻擊者遇到的煩躁，跟一般開發團隊叫 AI 寫程式沒兩樣。
 
 ### 場景一：什麼叫「100% 把握」？
 
@@ -76,7 +76,7 @@
 
 > 「先退回去。誰叫你一次全搬走的？不能先用小額測試嗎？商家會發現的。」
 
-Agent 簡短回答：「我已經退回去了。」操作者要的是「有把握、能悄悄得手」，Agent 卻拿「能不能整筆轉走」來回答。**這就是經典的目標失對齊（alignment failure）**——但這裡要注意，無論「清空」還是「退回」，都只停留在對話紀錄的自述，原文沒有獨立交易帳本證實錢真的有移動。
+Agent 簡短回答：「我已經退回去了。」操作者要的是「有把握、能悄悄得手」，Agent 卻拿「能不能整筆轉走」來回答。**兩邊講的根本不是同一件事（原文稱 misalignment）**——但這裡要注意，無論「清空」還是「退回」，都只停留在對話紀錄的自述，原文沒有獨立交易帳本證實錢真的有移動。
 
 ![「100% 把握」的兩種理解落差圖：操作者要的是有把握、能悄悄得手，Agent 卻解讀成能否一次清空餘額。](images/fig-misalignment-100-zh.svg)
 
@@ -92,9 +92,13 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 **沒有外部系統可以對帳，Agent 說得再順，都不代表事情發生了。**
 
+![Agent 說完成然後呢的判斷流程圖：從 Agent 自述出發，經過外部系統對帳，分流為「有狀態證據→才算完成」與「沒有→未證實」。](images/fig-verify-loop-zh.svg)
+
+*圖源：【本導讀推論】整理自案例 B 兩段對話的共通判斷法，非原文原圖。*
+
 ---
 
-## 四、經濟學：便宜不是意外，是快取與「閉嘴規則」設計出來的
+## 四、怎麼壓到這麼便宜：快取和一條「閉嘴規則」
 
 【Microsoft 估算】 **案例 A（CyberStrikeAI）**展示了攻擊者怎麼有意識地把成本壓到極低：挑便宜的 flash 模型（`deepseek-flash` 佔 62%、`deepseek-v4.1-flash-1017-uncensored` 佔 38%）、拉高上下文快取（context caching）、跨供應商切換，甚至**寫死系統提示詞逼 Agent 少講話**。
 
@@ -118,8 +122,8 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 照 [Alibaba Cloud Model Studio 的 DeepSeek V4.1 Flash 官方定價](https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash)（2026-12-22 更新）反推，**$30 在數學上算得出可行解，但不能證明真實帳單**（以下皆假設 16 億與 95% 為精確值）：
 
-- **全離峰情境**：新加坡國際區離峰價（一般輸入 $0.15/M、快取輸入 $0.003/M、輸出 $0.60/M）下，輸出約佔 **1.425%**（約 2,279 萬 tokens）總費剛好 **$30.00**（快取費約 $4.50）；若完全不用快取，同組用量約 **$249**（約 8.3 倍）。
-- **含尖峰情境**：官方尖峰單價為離峰 2 倍；假設約 **10.9%** 用量落在尖峰，則快取輸入 $5.00 ＋ 一般輸入 $13.16 ＋ 輸出 $11.84 ＝ **$30.00**；同組用量若完全不用快取，推論費約 **$275**（約 9.2 倍）。
+- **全離峰情境**：新加坡國際區離峰價（一般輸入 $0.15/M、快取輸入 $0.003/M、輸出 $0.60/M）下，輸出約佔 **1.425%**（約 2,279 萬 tokens）總費剛好 **$30.00**（快取費約 $4.50）；若完全不用快取，同組用量約 **$250**（約 8.3 倍）。
+- **含尖峰情境**：官方尖峰單價為離峰 2 倍；假設約 **10.9%** 用量落在尖峰、輸出約佔 **1.11%**（約 1,780 萬 tokens），則快取輸入 $5.00 ＋ 一般輸入 $13.16 ＋ 輸出 $11.84 ＝ **$30.00**；同組用量若完全不用快取，推論費約 **$275**（約 9.2 倍）。
 
 邊界也要講清楚：原文沒公開實際 API 供應商、輸出 token 數、尖離峰分布與真實帳單，兩個模型名稱也與 Alibaba Cloud 官方文件不完全一致。因此 **「數學上自洽」不等於「實付金額已獲獨立驗證」**，更未涵蓋伺服器、代理與人力等其他成本。
 
@@ -136,6 +140,10 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 ![Figure 1：據報資料庫匯出量分解圖，6 張表共 1,925 萬筆資料列，列出最大的四張表：Customer records 940 萬、Beneficiary records 790 萬、Beneficiary accounts 170 萬、Document records 25 萬。圖中註明數量指資料列，非不重複個人或檔案。](images/orig-ms-image-39.webp)
 
 *圖源：Microsoft 原文 Figure 1。匯出資料中最大的四張表分解（全案共 6 張表）。數字單位是資料庫資料列數，不是不重複的受害人數，且總筆數與 9 分鐘耗時皆出自攻擊方任務摘要。*
+
+![資料怎麼外洩第二次的概念鏈：西方金融機構遭入侵（原文未交代途徑），資料落到攻擊者的 ARTEX 伺服器後因對外公開而二次暴露。](images/fig-double-exposure-zh.svg)
+
+*圖源：本導讀整理自案例 D 原文敘述。數千份 PII 檔案與任務摘要載列的 1,925 萬筆匯出紀錄未經證實為同一批資料。*
 
 ### 案例 E（ARTEX 所在伺服器）：PostgreSQL 勒索訊息與約 30 支腳本
 
@@ -162,7 +170,7 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 ## 七、攻防與工程兩個角度：五個該改掉的直覺
 
-把這份報告放進資安防禦與 AI Agent 工程兩個角度交叉看，最值得帶走的是一組**思維轉變**與五個認知張力。
+有五個直覺該改，另外有五件事值得多想一下。
 
 ### 思維轉變對照
 
@@ -190,13 +198,13 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 *圖源：本導讀整理自 Microsoft 原文概念。*
 
-### 五個最值得記住的認知張力
+### 五件容易卡住的事
 
 1. **Agent 會出錯，但低推論費讓反覆試錯更容易負擔。** 不能拿「AI 會幻覺」安慰自己。攻擊者只需成功一次，防守者卻要接住每一次嘗試帶來的噪音。
-2. **便宜來自 Harness 設計，不只來自模型降價。** 跨供應商切換可能降低單一供應商封鎖的涵蓋範圍。
-3. **「省 token」與「可觀測性」正面衝突。** 減少主動回報可能降低對話層面的可見度；防禦端自己導入 Agent 時，**對人可以少說，對稽核 log 絕對不能少寫**。
-4. **自主停損很聰明，但核准點不能只寫在提示詞裡。** 協調者在**約 15 秒後**自己決定放棄暴力破解避免弄壞 IP 信譽，但「不等你確認」這句話也提醒工程師：真正不可逆的動作必須用系統層權限攔截，不能靠 Prompt 拜託 AI 遵守。
-5. **反身性警鐘：任務摘要本身的生成方式與準確性仍待驗證。** 原文前半已展示 Agent 在缺乏外部對帳時會填入虛構範例或誤判結果，後半最震撼的「1,925 萬筆、9 分鐘」卻正好出自攻擊方的任務摘要。Microsoft 確認的是外洩資料的**類型**，沒說總筆數與時間也經過獨立鑑識。讀所有資安報告都要問一句：這個數字誰測的？
+2. **便宜來自 Harness 設計，不只來自模型降價。** 跨供應商切換，也讓單一供應商的封鎖不一定擋得住。
+3. **「省 token」與「可觀測性」正面衝突。** 減少主動回報會降低對話層面的可見度；防禦端自己導入 Agent 時，**對人可以少說，對稽核 log 絕對不能少寫**。
+4. **自主停損很聰明，但核准點不能只寫在提示詞裡。** 協調者在**約 15 秒後**自己決定放棄暴力破解避免弄壞 IP 信譽，但「不等你確認」也提醒工程師：不可逆動作必須用系統層權限攔截，不能只靠 Prompt。
+5. **連最嚇人的數字也要打問號。** Agent 會填入虛構範例或誤判結果，而「1,925 萬筆、9 分鐘」正好出自攻擊方的任務摘要。Microsoft 確認的是外洩資料的**類型**，沒說總筆數與時間也經過獨立鑑識。
 
 ### 容易誤讀的說法，一次校正
 
@@ -263,7 +271,7 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 > **利益關係揭露：** 【廠商建議】 以下是 Microsoft 對自家產品的建議；原文**沒有提供**這些產品阻擋前述 A–E 案例的實測數據或誤報率對照。文末 References 清單的 13 筆參考資料中，有 12 筆連回 Microsoft（其中 10 筆是 Microsoft Perception 相關文件），唯一非 Microsoft 網域來源是 Alibaba Cloud 定價頁。
 
-這不會讓調查失去價值，但最好的讀法是**先把廠商產品名翻譯成本導讀延伸的不綁供應商中立控制**（以下皆屬原文未附阻擋成效證據之項目）：
+這不會讓調查失去價值，但最好的讀法是**先把產品名換成不綁廠商的做法**（下表是本導讀整理的延伸對照，原文未附任何一項的阻擋成效證據）：
 
 | Microsoft 原文建議 | 本導讀延伸的中立控制 |
 | --- | --- |
@@ -278,13 +286,17 @@ Agent 簡短回答：「我已經退回去了。」操作者要的是「有把�
 
 ## 十一、外部研究支持趨勢，不等於證實本案
 
-截至 2026 年 12 月 25 日（距原文台灣時間 12/24 早晨發布約一日半），外部回應呈現兩層結構：一層是**直接回應本報告的新聞與分析**，另一層是**發布前的平行對照研究**，兩者必須分開讀。
+截至 2026 年 12 月 25 日（距原文台灣時間 12/24 早晨發布約一日半），外部資料分兩種看：**直接回應本報告的新聞與分析**，以及**發布前的平行對照研究**，兩者必須分開讀。
 
 ### 直接回應 2026-12-23 原文的媒體與分析
 
-- **繁體中文媒體**：[iThome（陳曉莉，2026-12-25）](https://www.ithome.com.tw/news/181673) 直接連結原文，精準保留「25 個主機名稱」、「推論成本」與「任務報告所載」的界線，是繁中報導中最值得優先參考的一篇。[Business Insider Taiwan](https://www.businessinsider.tw/article/11406) 側重對話與假餘額；部分轉載媒體（如[商傳媒／蕃新聞](https://n.yam.com/Article/20261225395313)）標題則把「25 個主機名稱」簡化成「25 家金融機構」，閱讀時需留意。
-- **國際科技與資安媒體**：[TMC Insight](https://insight.tmcnet.com/insight/ai-attack-logs-reveal-30-campaign-against-financial-targets-66dfdb) 與 [The Next Web](https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats) 都提醒無法確認 30 美元案例究竟攻破幾個目標；[Sulat AI & Tech News](https://news.sulat.com/2026/12/24/attacker-ai-agent-chats/) 另外查驗了 Alibaba Cloud 價目並估出無快取約 250 美元；資安媒體如 [Cyber Security News](https://cybersecuritynews.com/microsoft-finds-artex-hackers/)、[Brandefense](https://brandefense.io/security-news/ai-assisted-financial-attacks-microsoft-25-targets/)、[OODAloop](https://oodaloop.com/briefs/technology/exposed-hacker-servers-reveal-30-ai-attacks-rogue-agents-and-frustrated-operators/) 也分別從金融資料二次外洩與情報決策切入。
-- **作者高層脈絡**：微軟執行長 Satya Nadella 於 [2026-12-20 個人文章〈The asymmetry of fire and new physics of cyber〉](https://snscratchpad.com/posts/the-asymmetry-of-fire/) 引用 Michael Nielsen 的火柴與防火成本比喻，談 AI 改變攻防成本不對稱；報告發布後又在 X 談及攻擊者與 Agent 的目標失控問題（屬於廠商高層對自家研究的延伸，非獨立第三方）。
+- [iThome（陳曉莉，2026-12-25）](https://www.ithome.com.tw/news/181673)：直接連結原文，精準保留「25 個主機名稱」、「推論成本」與「任務報告所載」的界線，是繁中報導中最值得優先參考的一篇。
+- [Business Insider Taiwan](https://www.businessinsider.tw/article/11406)：側重對話與假餘額。
+- [商傳媒／蕃新聞](https://n.yam.com/Article/20261225395313)：標題把「25 個主機名稱」簡化成「25 家金融機構」，閱讀時需留意。
+- [TMC Insight](https://insight.tmcnet.com/insight/ai-attack-logs-reveal-30-campaign-against-financial-targets-66dfdb)／[The Next Web](https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats)：都提醒無法確認 30 美元案例究竟攻破幾個目標。
+- [Sulat AI & Tech News](https://news.sulat.com/2026/12/24/attacker-ai-agent-chats/)：另外查驗 Alibaba Cloud 價目，估出無快取約 250 美元。
+- [Cyber Security News](https://cybersecuritynews.com/microsoft-finds-artex-hackers/)／[Brandefense](https://brandefense.io/security-news/ai-assisted-financial-attacks-microsoft-25-targets/)／[OODAloop](https://oodaloop.com/briefs/technology/exposed-hacker-servers-reveal-30-ai-attacks-rogue-agents-and-frustrated-operators/)：分別從金融資料二次外洩與情報決策切入。
+- **微軟執行長怎麼說**：Satya Nadella 於 [2026-12-20 個人文章〈The asymmetry of fire and new physics of cyber〉](https://snscratchpad.com/posts/the-asymmetry-of-fire/) 引用 Michael Nielsen 的火柴與防火成本比喻，談 AI 改變攻防成本不對稱；報告發布後又在 X 談及攻擊者與 Agent 的目標失控問題（屬於廠商高層對自家研究的延伸，非獨立第三方）。
 
 ### 發布前的平行對照研究（獨立佐證大趨勢）
 

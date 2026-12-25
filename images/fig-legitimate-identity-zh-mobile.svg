@@ -1,58 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" width="720" height="820" role="img" aria-labelledby="s4m-title s4m-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 840" width="720" height="840" role="img" aria-labelledby="s4m-title s4m-desc">
   <title id="s4m-title">同一個合法身分，兩種完全不同的目的</title>
-  <desc id="s4m-desc">概念圖：遭入侵的應用程式仍保有合法身分、既有權限與受信任網路關係，上方為日常授權查詢，下方卻在替攻擊者大量匯出資料。提醒防守者除了驗證是誰，更要監控在做什麼與取多少。</desc>
+  <desc id="s4m-desc">概念圖：遭入侵的應用程式仍保有合法身分、既有權限與受信任網路關係。兩條線皆直接從上方身分框分出：綠線向下進正常作業框（單顆慢速光點），琥珀粗線沿左側繞過正常框直接進入風險作業框（三顆密集光點）。</desc>
   <style>
     .bg { fill: #f6f8fa; }
     .box-id { fill: #0b6e99; stroke: #08536f; stroke-width: 3; }
     .box-ok { fill: #e8f5ee; stroke: #175736; stroke-width: 3; }
     .box-bad { fill: #fff4e5; stroke: #b45309; stroke-width: 3; }
-    .line-ok { stroke: #175736; stroke-width: 3.5; fill: none; }
-    .line-bad { stroke: #b45309; stroke-width: 5; fill: none; }
+    .rail { stroke: #cbd5e1; stroke-width: 4; fill: none; opacity: 0.6; }
+    .draw-ok { stroke: #175736; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s4Draw 0.65s ease-out 0.1s forwards; }
+    .draw-bad { stroke: #b45309; stroke-width: 6; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s4Draw 0.65s ease-out 0.1s forwards; }
+    .dot-ok { fill: none; stroke: #22c55e; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0.12 0.88; stroke-dashoffset: 1; opacity: 0; animation: s4Flow 1.2s linear 0.25s 1 forwards; }
+    .dot-b1 { fill: none; stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0.08 0.92; stroke-dashoffset: 1; opacity: 0; animation: s4Flow 0.75s linear 0.35s 1 forwards; }
+    .dot-b2 { fill: none; stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0.08 0.92; stroke-dashoffset: 1; opacity: 0; animation: s4Flow 0.75s linear 0.58s 1 forwards; }
+    .dot-b3 { fill: none; stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0.08 0.92; stroke-dashoffset: 1; opacity: 0; animation: s4Flow 0.75s linear 0.81s 1 forwards; }
     .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
     .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
     .t-white { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #ffffff; }
     .t-ok { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #175736; }
     .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #8a4308; }
     .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
-    .s4-a { opacity: 0.35; animation: s4Fade 0.55s ease-out 0.05s forwards; }
-    .s4-b { opacity: 0.35; animation: s4Fade 0.55s ease-out 0.45s forwards; }
-    .s4-c { opacity: 0.35; animation: s4Fade 0.55s ease-out 0.85s forwards; }
-    .s4-d { opacity: 0.35; animation: s4Fade 0.5s ease-out 1.2s forwards; }
-    @keyframes s4Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes s4Draw { to { stroke-dashoffset: 0; } }
+    @keyframes s4Flow { 0% { opacity: 1; stroke-dashoffset: 1; } 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .s4-a, .s4-b, .s4-c, .s4-d { animation: none; opacity: 1; }
+      .draw-ok, .draw-bad { animation: none; stroke-dashoffset: 0; }
+      .dot-ok, .dot-b1, .dot-b2, .dot-b3 { animation: none; opacity: 0; }
     }
   </style>
-  <rect class="bg" x="0" y="0" width="720" height="820" rx="18"/>
+  <rect class="bg" x="0" y="0" width="720" height="840" rx="18"/>
   <text class="t-title" x="34" y="54">合法身分，不同目的</text>
   <text class="t-sub" x="34" y="96">門禁卡是真的，只看「驗證通過」</text>
   <text class="t-sub" x="34" y="130">攔不住被改寫的任務目標（概念圖）</text>
 
-  <g class="s4-a">
-    <rect class="box-id" x="34" y="160" width="652" height="122" rx="14"/>
-    <text class="t-white" x="360" y="206" text-anchor="middle">合法應用程式／身分</text>
-    <text class="t-white" x="360" y="250" text-anchor="middle">既有權限・有效憑證・受信任路徑</text>
-  </g>
+  <!-- Identity box -->
+  <rect class="box-id" x="34" y="160" width="652" height="122" rx="14"/>
+  <text class="t-white" x="360" y="206" text-anchor="middle">合法應用程式／身分</text>
+  <text class="t-white" x="360" y="250" text-anchor="middle">既有權限・有效憑證・受信任路徑</text>
 
-  <g class="s4-b">
-    <line class="line-ok" x1="360" y1="282" x2="360" y2="316"/>
-    <polygon points="348,314 372,314 360,332" fill="#175736"/>
-    <rect class="box-ok" x="34" y="334" width="652" height="128" rx="14"/>
-    <text class="t-ok" x="58" y="382">正常路徑：日常授權作業</text>
-    <text class="t-sm" x="58" y="428">單筆或低頻查詢・符合業務時段</text>
-  </g>
+  <!-- BOTH lines start directly from the identity box! -->
+  <!-- Normal line straight down into Normal box -->
+  <path class="rail" d="M220 282 L220 330"/>
+  <path class="draw-ok" pathLength="1" d="M220 282 L220 330"/>
+  <path class="dot-ok" pathLength="1" d="M220 282 L220 330"/>
+  <polygon points="208,320 232,320 220,338" fill="#175736"/>
 
-  <g class="s4-c">
-    <line class="line-bad" x1="360" y1="462" x2="360" y2="496"/>
-    <polygon points="346,492 374,492 360,514" fill="#b45309"/>
-    <rect class="box-bad" x="34" y="516" width="652" height="132" rx="14"/>
-    <text class="t-warn" x="58" y="564">風險路徑：身分合法，替攻擊者做事</text>
-    <text class="t-sm" x="58" y="610">短時間大量讀取・異常 egress 外流</text>
-  </g>
+  <!-- Risk line down the LEFT bypass rail directly into Risk box (NOT from normal box!) -->
+  <path class="rail" d="M68 282 L68 584 L96 584"/>
+  <path class="draw-bad" pathLength="1" d="M68 282 L68 584 L96 584"/>
+  <path class="dot-b1" pathLength="1" d="M68 282 L68 584 L96 584"/>
+  <path class="dot-b2" pathLength="1" d="M68 282 L68 584 L96 584"/>
+  <path class="dot-b3" pathLength="1" d="M68 282 L68 584 L96 584"/>
+  <polygon points="84,572 84,596 106,584" fill="#b45309"/>
 
-  <g class="s4-d">
-    <rect x="34" y="676" width="652" height="114" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
-    <text class="t-sm" x="56" y="722">防守關鍵：驗證成功只回答「是誰」；</text>
-    <text class="t-sm" x="56" y="760">還要靠筆數、頻率與 egress 回答「做什麼」。</text>
-  </g>
+  <!-- Normal box (shifted right so left bypass rail is clear) -->
+  <rect class="box-ok" x="108" y="340" width="578" height="132" rx="14"/>
+  <text class="t-ok" x="132" y="388">正常路徑：日常授權作業</text>
+  <text class="t-sm" x="132" y="434">單筆或低頻查詢・符合業務時段</text>
+
+  <!-- Risk box -->
+  <rect class="box-bad" x="108" y="518" width="578" height="132" rx="14"/>
+  <text class="t-warn" x="132" y="566">風險路徑：身分合法，替攻擊者做事</text>
+  <text class="t-sm" x="132" y="612">短時間大量讀取・異常 egress 外流</text>
+
+  <rect x="34" y="688" width="652" height="118" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text class="t-sm" x="56" y="734">防守關鍵：驗證成功只回答「是誰」；</text>
+  <text class="t-sm" x="56" y="774">還要靠筆數、頻率與 egress 回答「做什麼」。</text>
 </svg>

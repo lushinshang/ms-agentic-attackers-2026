@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="s3m-title s3m-desc">
   <title id="s3m-title">$30 推論成本的兩組獨立比例尺（案例 A）</title>
-  <desc id="s3m-desc">案例 A CyberStrikeAI 五天內估算推論費約 30 美元。上條顯示輸入 tokens：約 95% 命中快取、5% 未快取。下條顯示估算總費用：快取輸入佔 5 美元（16.7%），其餘未快取輸入與輸出約 25 美元（83.3%）。兩條分母不同，不可連線。</desc>
+  <desc id="s3m-desc">案例 A CyberStrikeAI 五天內估算推論費約 30 美元。上條顯示輸入 tokens：約 95% 命中快取、5% 未快取。下條顯示估算總費用：快取輸入佔 5 美元（16.7%），其餘未快取輸入與輸出約 25 美元（83.3%）。兩條分母不同，不連線。</desc>
   <style>
     .bg { fill: #f6f8fa; }
     .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2.5; }
     .bar-bg { fill: #e2e9ef; }
-    .bar-cache { fill: #0b6e99; }
-    .bar-miss { fill: #b45309; }
-    .bar-other { fill: #4a5a68; }
+    .b-cache1 { fill: none; stroke: #0b6e99; stroke-width: 58; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.75s ease-out 0.1s forwards; }
+    .b-miss1 { fill: none; stroke: #b45309; stroke-width: 58; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.4s ease-out 0.72s forwards; }
+    .b-cache2 { fill: none; stroke: #0b6e99; stroke-width: 58; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.45s ease-out 0.95s forwards; }
+    .b-other2 { fill: none; stroke: #4a5a68; stroke-width: 58; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.65s ease-out 1.25s forwards; }
+    .f-lbl { opacity: 0.35; animation: s3Fade 0.4s ease-out 1.45s forwards; }
     .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
     .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
     .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #14202b; }
     .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
     .t-white { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 700; fill: #ffffff; }
     .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 700; fill: #8a4308; }
-    .s3-a { opacity: 0.35; animation: s3Fade 0.65s ease-out 0.1s forwards; }
-    .s3-b { opacity: 0.35; animation: s3Fade 0.65s ease-out 0.55s forwards; }
-    .s3-c { opacity: 0.35; animation: s3Fade 0.55s ease-out 1.05s forwards; }
-    @keyframes s3Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes s3Grow { to { stroke-dashoffset: 0; } }
+    @keyframes s3Fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .s3-a, .s3-b, .s3-c { animation: none; opacity: 1; }
+      .b-cache1, .b-miss1, .b-cache2, .b-other2 { animation: none; stroke-dashoffset: 0; }
+      .f-lbl { animation: none; opacity: 1; }
     }
   </style>
   <rect class="bg" x="0" y="0" width="720" height="880" rx="18"/>
@@ -29,34 +30,28 @@
   <text class="t-sub" x="34" y="168">flash 62%・uncensored 變體 38%</text>
 
   <!-- Bar 1: width 600px (95% = 570px, 5% = 30px) -->
-  <g class="s3-a">
-    <rect class="panel" x="34" y="198" width="652" height="214" rx="14"/>
-    <text class="t-bold" x="58" y="244">① 輸入 Tokens（總量近 16 億）</text>
-    <rect class="bar-bg" x="58" y="266" width="600" height="58" rx="8"/>
-    <rect class="bar-cache" x="58" y="266" width="570" height="58" rx="8"/>
-    <rect class="bar-miss" x="628" y="266" width="30" height="58" rx="4"/>
-    <text class="t-white" x="343" y="304" text-anchor="middle">快取命中 ≈ 95%</text>
-    <text class="t-warn" x="58" y="370">未快取 ≈ 5%</text>
-  </g>
+  <rect class="panel" x="34" y="198" width="652" height="214" rx="14"/>
+  <text class="t-bold" x="58" y="244">① 輸入 Tokens（總量近 16 億）</text>
+  <rect class="bar-bg" x="58" y="266" width="600" height="58" rx="6"/>
+  <path class="b-cache1" pathLength="1" d="M58 295 L628 295"/>
+  <path class="b-miss1" pathLength="1" d="M628 295 L658 295"/>
+  <text class="t-white f-lbl" x="343" y="304" text-anchor="middle">快取命中 ≈ 95%</text>
+  <text class="t-warn f-lbl" x="58" y="370">未快取 ≈ 5%</text>
 
   <!-- Bar 2: width 600px ($5 = 100px, $25 = 500px) -->
-  <g class="s3-b">
-    <rect class="panel" x="34" y="438" width="652" height="252" rx="14"/>
-    <text class="t-bold" x="58" y="484">② 估算推論總成本（約 $30 USD）</text>
-    <text class="t-sub" x="58" y="520">5 天・17,000+ 次呼叫</text>
-    <rect class="bar-bg" x="58" y="540" width="600" height="58" rx="8"/>
-    <rect class="bar-cache" x="58" y="540" width="100" height="58" rx="8"/>
-    <rect class="bar-other" x="158" y="540" width="500" height="58" rx="4"/>
-    <text class="t-white" x="108" y="578" text-anchor="middle">$5</text>
-    <text class="t-white" x="408" y="578" text-anchor="middle">其餘約 $25 (83.3%)</text>
-    <text class="t-sm" x="58" y="646">快取 $5 (16.7%)；其餘未再拆分</text>
-  </g>
+  <rect class="panel" x="34" y="438" width="652" height="252" rx="14"/>
+  <text class="t-bold" x="58" y="484">② 估算推論總成本（約 $30 USD）</text>
+  <text class="t-sub" x="58" y="520">5 天・17,000+ 次呼叫</text>
+  <rect class="bar-bg" x="58" y="540" width="600" height="58" rx="6"/>
+  <path class="b-cache2" pathLength="1" d="M58 569 L158 569"/>
+  <path class="b-other2" pathLength="1" d="M158 569 L658 569"/>
+  <text class="t-white f-lbl" x="108" y="578" text-anchor="middle">$5</text>
+  <text class="t-white f-lbl" x="408" y="578" text-anchor="middle">其餘約 $25 (83.3%)</text>
+  <text class="t-sm f-lbl" x="58" y="646">快取 $5 (16.7%)；其餘未再拆分</text>
 
   <!-- Footnote -->
-  <g class="s3-c">
-    <rect x="34" y="716" width="652" height="134" rx="12" fill="#fff4e5" stroke="#e3b278" stroke-width="2.5"/>
-    <text class="t-warn" x="56" y="758">註：約 $30 僅為推論費估算，不含</text>
-    <text class="t-warn" x="56" y="794">伺服器、代理、人力與重跑成本；</text>
-    <text class="t-warn" x="56" y="830">25 個目標不等於攻破數。</text>
-  </g>
+  <rect x="34" y="716" width="652" height="134" rx="12" fill="#fff4e5" stroke="#e3b278" stroke-width="2.5"/>
+  <text class="t-warn" x="56" y="758">註：約 $30 僅為推論費估算，未涵蓋</text>
+  <text class="t-warn" x="56" y="794">伺服器、代理與人力成本；</text>
+  <text class="t-warn" x="56" y="830">25 個目標不等於攻破數。</text>
 </svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" width="720" height="920" role="img" aria-labelledby="s5m-title s5m-desc">
+  <title id="s5m-title">Agent 說完成，然後呢？外部對帳判斷法</title>
+  <desc id="s5m-desc">本導讀推論：從 Agent 自述「完成了」出發，經過外部系統對帳關卡，有獨立狀態證據才算完成，沒有證據一律標記為未證實。</desc>
+  <style>
+    .bg { fill: #f6f8fa; }
+    .box-a { fill: #f3eaf7; stroke: #5a2a75; stroke-width: 3; }
+    .box-gate { fill: #0b6e99; stroke: #08536f; stroke-width: 3; }
+    .box-ok { fill: #e8f5ee; stroke: #175736; stroke-width: 3; }
+    .box-no { fill: #fff4e5; stroke: #b45309; stroke-width: 3; }
+    .rail { stroke: #cbd5e1; stroke-width: 4; fill: none; opacity: 0.6; }
+    .d-in { stroke: #5a2a75; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s5Draw 0.55s ease-out 0.08s forwards; }
+    .d-ok { stroke: #175736; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s5Draw 0.55s ease-out 0.72s forwards; }
+    .d-no { stroke: #b45309; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s5Draw 0.55s ease-out 0.72s forwards; }
+    .dot-in { fill: none; stroke: #9333ea; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.18 0.82; stroke-dashoffset: 1; opacity: 0; animation: s5Flow 0.6s linear 0.12s 1 forwards; }
+    .dot-ok { fill: none; stroke: #22c55e; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.16 0.84; stroke-dashoffset: 1; opacity: 0; animation: s5Flow 0.65s linear 0.8s 1 forwards; }
+    .dot-no { fill: none; stroke: #f59e0b; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.12 0.88; stroke-dashoffset: 1; opacity: 0; animation: s5Flow 0.65s linear 0.8s 1 forwards; }
+    .pulse { animation: s5Pulse 0.55s ease-out 0.58s 1 forwards; }
+    .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
+    .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
+    .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #5a2a75; }
+    .t-white { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #ffffff; }
+    .t-ok { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #175736; }
+    .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #8a4308; }
+    .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
+    @keyframes s5Draw { to { stroke-dashoffset: 0; } }
+    @keyframes s5Flow { 0% { opacity: 1; stroke-dashoffset: 1; } 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+    @keyframes s5Pulse { 0% { stroke-width: 3; } 50% { stroke-width: 8; stroke: #38bdf8; } 100% { stroke-width: 3; stroke: #08536f; } }
+    @media (prefers-reduced-motion: reduce) {
+      .d-in, .d-ok, .d-no { animation: none; stroke-dashoffset: 0; }
+      .dot-in, .dot-ok, .dot-no { animation: none; opacity: 0; }
+      .pulse { animation: none; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="720" height="920" rx="18"/>
+  <text class="t-title" x="34" y="54">Agent 說「完成了」，然後呢？</text>
+  <text class="t-sub" x="34" y="96">沒有外部狀態證據，就不算真的完成</text>
+
+  <rect class="box-a" x="34" y="130" width="652" height="114" rx="14"/>
+  <text class="t-bold" x="360" y="176" text-anchor="middle">Agent 自述</text>
+  <text class="t-sm" x="360" y="218" text-anchor="middle">「已完成／已退回／預估到帳」</text>
+
+  <path class="rail" d="M360 244 L360 294"/>
+  <path class="d-in" pathLength="1" d="M360 244 L360 294"/>
+  <path class="dot-in" pathLength="1" d="M360 244 L360 294"/>
+  <polygon points="348,284 372,284 360,302" fill="#5a2a75"/>
+
+  <rect class="box-gate pulse" x="34" y="304" width="652" height="128" rx="14"/>
+  <text class="t-white" x="360" y="354" text-anchor="middle">外部系統對帳</text>
+  <text class="t-white" x="360" y="400" text-anchor="middle">帳本・DB 狀態・原始回應與重現</text>
+
+  <!-- Explicit split: green straight down, amber left bypass rail -->
+  <path class="rail" d="M220 432 L220 480"/>
+  <path class="d-ok" pathLength="1" d="M220 432 L220 480"/>
+  <path class="dot-ok" pathLength="1" d="M220 432 L220 480"/>
+  <polygon points="208,470 232,470 220,488" fill="#175736"/>
+
+  <path class="rail" d="M68 432 L68 692 L96 692"/>
+  <path class="d-no" pathLength="1" d="M68 432 L68 692 L96 692"/>
+  <path class="dot-no" pathLength="1" d="M68 432 L68 692 L96 692"/>
+  <polygon points="84,680 84,704 106,692" fill="#b45309"/>
+
+  <rect class="box-ok" x="108" y="490" width="578" height="118" rx="14"/>
+  <text class="t-ok" x="132" y="536">有狀態證據 → 才算完成</text>
+  <text class="t-sm" x="132" y="578">可寫入報告或進入下一步</text>
+
+  <rect class="box-no" x="108" y="634" width="578" height="118" rx="14"/>
+  <text class="t-warn" x="132" y="680">沒有／對不上 → 未證實</text>
+  <text class="t-sm" x="132" y="722">擋在人工核准前，禁止當成事實</text>
+
+  <rect x="34" y="782" width="652" height="106" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text class="t-sm" x="56" y="826">註：本圖為本導讀推論；案例 B 兩段</text>
+  <text class="t-sm" x="56" y="864">對話分屬不同情境，不可混為一案。</text>
+</svg>

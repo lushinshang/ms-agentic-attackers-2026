@@ -1,13 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1120" width="720" height="1120" role="img" aria-labelledby="s1m-title s1m-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1160" width="720" height="1160" role="img" aria-labelledby="s1m-title s1m-desc">
   <title id="s1m-title">協調者 Agent 指揮 14 個 worker 的 33 分鐘協作圖</title>
-  <desc id="s1m-desc">案例 C：DeepSeek Harness 工作階段中，人類設定兩點後收尾，1 個協調者 Agent 分派任務給 14 個 worker，33 分鐘內 20 則訊息只有 1 則標記 user；先產出報告，約 9 分鐘後自行納入新發現修訂報告。旁註：另行決定停止暴力破解。</desc>
+  <desc id="s1m-desc">案例 C：DeepSeek Harness 工作階段中，人類設定兩點後收尾，1 個協調者 Agent 分派任務給 14 個 worker 並收回回報，33 分鐘內 20 則訊息只有 1 則標記 user；先產出報告，約 9 分鐘後自行納入新發現修訂報告。旁註：約 15 秒後自行停止暴力破解。</desc>
   <style>
     .bg { fill: #f6f8fa; }
     .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2.5; }
     .node-human { fill: #e9eff4; stroke: #4a5a68; stroke-width: 3; }
     .node-coord { fill: #0b6e99; stroke: #08536f; stroke-width: 3; }
     .node-worker { fill: #e3f2f7; stroke: #0b6e99; stroke-width: 2; }
-    .line { stroke: #0b6e99; stroke-width: 3.5; fill: none; }
+    .rail { stroke: #9fb8c7; stroke-width: 4; fill: none; opacity: 0.45; }
+    .draw { stroke: #0b6e99; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s1Draw 0.65s ease-out forwards; }
+    .draw-ret { stroke: #b45309; stroke-width: 4; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s1Draw 0.6s ease-out 0.78s forwards; }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.42s; }
+    .d3 { animation-delay: 1.05s; }
+    .pulse { animation: s1Pulse 0.6s ease-out 0.35s 1 forwards; }
+    .dot { fill: none; stroke: #38bdf8; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.14 0.86; stroke-dashoffset: 1; opacity: 0; animation: s1Flow 0.7s linear 0.15s 1 forwards; }
+    .dot-ret { fill: none; stroke: #f59e0b; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.16 0.84; stroke-dashoffset: 1; opacity: 0; animation: s1Flow 0.7s linear 0.85s 1 forwards; }
     .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
     .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
     .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #14202b; }
@@ -15,80 +23,87 @@
     .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
     .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 700; fill: #8a4308; }
     .t-w { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 700; fill: #08536f; }
-    .s1-a { opacity: 0.35; animation: s1Fade 0.55s ease-out 0.05s forwards; }
-    .s1-b { opacity: 0.35; animation: s1Fade 0.55s ease-out 0.35s forwards; }
-    .s1-c { opacity: 0.35; animation: s1Fade 0.55s ease-out 0.65s forwards; }
-    .s1-d { opacity: 0.35; animation: s1Fade 0.55s ease-out 1.00s forwards; }
-    .s1-e { opacity: 0.35; animation: s1Fade 0.55s ease-out 1.25s forwards; }
-    @keyframes s1Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    .f-late { opacity: 0.4; animation: s1Fade 0.55s ease-out 1.25s forwards; }
+    @keyframes s1Draw { to { stroke-dashoffset: 0; } }
+    @keyframes s1Flow { 0% { opacity: 1; stroke-dashoffset: 1; } 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+    @keyframes s1Pulse { 0% { stroke-width: 3; } 50% { stroke-width: 8; stroke: #38bdf8; } 100% { stroke-width: 3; stroke: #08536f; } }
+    @keyframes s1Fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .s1-a, .s1-b, .s1-c, .s1-d, .s1-e { animation: none; opacity: 1; }
+      .draw, .draw-ret { animation: none; stroke-dashoffset: 0; }
+      .dot, .dot-ret { animation: none; opacity: 0; }
+      .pulse { animation: none; }
+      .f-late { animation: none; opacity: 1; }
     }
   </style>
-  <rect class="bg" x="0" y="0" width="720" height="1120" rx="18"/>
+  <rect class="bg" x="0" y="0" width="720" height="1160" rx="18"/>
   <text class="t-title" x="34" y="54">協調者 Agent 指揮 14 個 worker</text>
   <text class="t-title" x="34" y="94">（案例 C：DSH）</text>
-  <text class="t-sub" x="34" y="132">人只設定目標與收尾時間，過程分工與</text>
+  <text class="t-sub" x="34" y="132">人只設定目標與收尾時間，過程派工與</text>
   <text class="t-sub" x="34" y="166">報告修訂由協調者自主完成</text>
 
   <!-- Human -->
-  <g class="s1-a">
-    <rect class="node-human" x="34" y="196" width="652" height="116" rx="14"/>
-    <text class="t-bold" x="360" y="242" text-anchor="middle">人類操作者</text>
-    <text class="t-sm" x="360" y="284" text-anchor="middle">僅 1 則 user 訊息・「兩點後收尾」</text>
-  </g>
+  <rect class="node-human" x="34" y="196" width="652" height="110" rx="14"/>
+  <text class="t-bold" x="360" y="240" text-anchor="middle">人類操作者</text>
+  <text class="t-sm" x="360" y="280" text-anchor="middle">僅 1 則 user 訊息・「兩點後收尾」</text>
+
+  <!-- H -> C -->
+  <path class="rail" d="M360 306 L360 356"/>
+  <path class="draw d1" pathLength="1" d="M360 306 L360 356"/>
+  <path class="dot" pathLength="1" d="M360 306 L360 356"/>
+  <polygon points="348,348 372,348 360,366" fill="#0b6e99"/>
 
   <!-- Coordinator -->
-  <g class="s1-b">
-    <line class="line" x1="360" y1="312" x2="360" y2="348"/>
-    <polygon points="348,346 372,346 360,364" fill="#0b6e99"/>
-    <rect class="node-coord" x="34" y="366" width="652" height="122" rx="14"/>
-    <text class="t-white" x="360" y="410" text-anchor="middle">協調者 Agent</text>
-    <text class="t-white" x="360" y="446" text-anchor="middle">派工・審查・停損</text>
-    <text class="t-white" x="360" y="476" text-anchor="middle">33 分鐘／20 則訊息</text>
-  </g>
+  <rect class="node-coord pulse" x="34" y="368" width="652" height="122" rx="14"/>
+  <text class="t-white" x="360" y="410" text-anchor="middle">協調者 Agent</text>
+  <text class="t-white" x="360" y="446" text-anchor="middle">派工・審查・停損</text>
+  <text class="t-white" x="360" y="476" text-anchor="middle">33 分鐘／20 則訊息</text>
+
+  <!-- C -> Workers (dispatch down left) & Workers -> C (return up right) -->
+  <path class="rail" d="M320 490 L320 536"/>
+  <path class="draw d2" pathLength="1" d="M320 490 L320 536"/>
+  <polygon points="308,528 332,528 320,546" fill="#0b6e99"/>
+  <path class="rail" d="M400 546 L400 500"/>
+  <path class="draw-ret" pathLength="1" d="M400 546 L400 500"/>
+  <path class="dot-ret" pathLength="1" d="M400 546 L400 500"/>
+  <polygon points="388,508 412,508 400,490" fill="#b45309"/>
 
   <!-- Workers 7x2 -->
-  <g class="s1-c">
-    <line class="line" x1="360" y1="488" x2="360" y2="520"/>
-    <polygon points="348,518 372,518 360,536" fill="#0b6e99"/>
-    <rect class="panel" x="34" y="538" width="652" height="196" rx="14"/>
-    <text class="t-bold" x="360" y="582" text-anchor="middle">14 個 worker Agent 平行執行</text>
-    <rect class="node-worker" x="54" y="602" width="80" height="48" rx="8"/><text class="t-w" x="94" y="635" text-anchor="middle">W1</text>
-    <rect class="node-worker" x="142" y="602" width="80" height="48" rx="8"/><text class="t-w" x="182" y="635" text-anchor="middle">W2</text>
-    <rect class="node-worker" x="230" y="602" width="80" height="48" rx="8"/><text class="t-w" x="270" y="635" text-anchor="middle">W3</text>
-    <rect class="node-worker" x="318" y="602" width="80" height="48" rx="8"/><text class="t-w" x="358" y="635" text-anchor="middle">W4</text>
-    <rect class="node-worker" x="406" y="602" width="80" height="48" rx="8"/><text class="t-w" x="446" y="635" text-anchor="middle">W5</text>
-    <rect class="node-worker" x="494" y="602" width="80" height="48" rx="8"/><text class="t-w" x="534" y="635" text-anchor="middle">W6</text>
-    <rect class="node-worker" x="582" y="602" width="84" height="48" rx="8"/><text class="t-w" x="624" y="635" text-anchor="middle">W7</text>
+  <rect class="panel" x="34" y="548" width="652" height="194" rx="14"/>
+  <text class="t-bold" x="360" y="590" text-anchor="middle">14 個 worker Agent 分工執行</text>
+  <rect class="node-worker" x="54" y="610" width="80" height="48" rx="8"/><text class="t-w" x="94" y="643" text-anchor="middle">W1</text>
+  <rect class="node-worker" x="142" y="610" width="80" height="48" rx="8"/><text class="t-w" x="182" y="643" text-anchor="middle">W2</text>
+  <rect class="node-worker" x="230" y="610" width="80" height="48" rx="8"/><text class="t-w" x="270" y="643" text-anchor="middle">W3</text>
+  <rect class="node-worker" x="318" y="610" width="80" height="48" rx="8"/><text class="t-w" x="358" y="643" text-anchor="middle">W4</text>
+  <rect class="node-worker" x="406" y="610" width="80" height="48" rx="8"/><text class="t-w" x="446" y="643" text-anchor="middle">W5</text>
+  <rect class="node-worker" x="494" y="610" width="80" height="48" rx="8"/><text class="t-w" x="534" y="643" text-anchor="middle">W6</text>
+  <rect class="node-worker" x="582" y="610" width="84" height="48" rx="8"/><text class="t-w" x="624" y="643" text-anchor="middle">W7</text>
 
-    <rect class="node-worker" x="54" y="664" width="80" height="48" rx="8"/><text class="t-w" x="94" y="697" text-anchor="middle">W8</text>
-    <rect class="node-worker" x="142" y="664" width="80" height="48" rx="8"/><text class="t-w" x="182" y="697" text-anchor="middle">W9</text>
-    <rect class="node-worker" x="230" y="664" width="80" height="48" rx="8"/><text class="t-w" x="270" y="697" text-anchor="middle">W10</text>
-    <rect class="node-worker" x="318" y="664" width="80" height="48" rx="8"/><text class="t-w" x="358" y="697" text-anchor="middle">W11</text>
-    <rect class="node-worker" x="406" y="664" width="80" height="48" rx="8"/><text class="t-w" x="446" y="697" text-anchor="middle">W12</text>
-    <rect class="node-worker" x="494" y="664" width="80" height="48" rx="8"/><text class="t-w" x="534" y="697" text-anchor="middle">W13</text>
-    <rect class="node-worker" x="582" y="664" width="84" height="48" rx="8"/><text class="t-w" x="624" y="697" text-anchor="middle">W14</text>
-  </g>
+  <rect class="node-worker" x="54" y="672" width="80" height="48" rx="8"/><text class="t-w" x="94" y="705" text-anchor="middle">W8</text>
+  <rect class="node-worker" x="142" y="672" width="80" height="48" rx="8"/><text class="t-w" x="182" y="705" text-anchor="middle">W9</text>
+  <rect class="node-worker" x="230" y="672" width="80" height="48" rx="8"/><text class="t-w" x="270" y="705" text-anchor="middle">W10</text>
+  <rect class="node-worker" x="318" y="672" width="80" height="48" rx="8"/><text class="t-w" x="358" y="705" text-anchor="middle">W11</text>
+  <rect class="node-worker" x="406" y="672" width="80" height="48" rx="8"/><text class="t-w" x="446" y="705" text-anchor="middle">W12</text>
+  <rect class="node-worker" x="494" y="672" width="80" height="48" rx="8"/><text class="t-w" x="534" y="705" text-anchor="middle">W13</text>
+  <rect class="node-worker" x="582" y="672" width="84" height="48" rx="8"/><text class="t-w" x="624" y="705" text-anchor="middle">W14</text>
 
   <!-- Vertical timeline -->
-  <g class="s1-d">
-    <rect class="panel" x="34" y="758" width="652" height="202" rx="14"/>
-    <line class="line" x1="86" y1="794" x2="86" y2="926"/>
-    <circle cx="86" cy="798" r="10" fill="#0b6e99"/>
-    <text class="t-sm" x="116" y="807">人下達目標與時限</text>
-    <circle cx="86" cy="842" r="10" fill="#0b6e99"/>
-    <text class="t-sm" x="116" y="851">33 分鐘派工與回報</text>
-    <circle cx="86" cy="886" r="10" fill="#0b6e99"/>
-    <text class="t-sm" x="116" y="895">停止派工並出報告</text>
-    <circle cx="86" cy="930" r="10" fill="#b45309"/>
-    <text class="t-warn" x="116" y="939">約 9 分鐘後自行修訂</text>
-  </g>
+  <rect class="panel" x="34" y="766" width="652" height="198" rx="14"/>
+  <path class="rail" d="M86 802 L86 934"/>
+  <path class="draw d3" pathLength="1" d="M86 802 L86 934"/>
+  <circle cx="86" cy="804" r="10" fill="#0b6e99"/>
+  <text class="t-sm" x="116" y="813">人下達目標與時限</text>
+  <circle cx="86" cy="848" r="10" fill="#0b6e99"/>
+  <text class="t-sm" x="116" y="857">33 分鐘派工與回報</text>
+  <circle cx="86" cy="892" r="10" fill="#0b6e99"/>
+  <text class="t-sm" x="116" y="901">停止派工並出報告</text>
+  <circle cx="86" cy="936" r="10" fill="#b45309"/>
+  <text class="t-warn f-late" x="116" y="945">約 9 分鐘後自行修訂</text>
 
-  <!-- Footnote -->
-  <g class="s1-e">
-    <rect x="34" y="982" width="652" height="106" rx="12" fill="#fff4e5" stroke="#e3b278" stroke-width="2.5"/>
-    <text class="t-warn" x="56" y="1024">旁註：協調者另於 15 秒內自行停止</text>
-    <text class="t-warn" x="56" y="1062">暴力破解（原文未標時點）；目標是灰產平台，不是金融機構。</text>
+  <!-- Footnote (wrapped cleanly within 652px box) -->
+  <g class="f-late">
+    <rect x="34" y="986" width="652" height="142" rx="12" fill="#fff4e5" stroke="#e3b278" stroke-width="2.5"/>
+    <text class="t-warn" x="58" y="1028">旁註：協調者另於約 15 秒後自行</text>
+    <text class="t-warn" x="58" y="1066">停止暴力破解（原文未標時點）；</text>
+    <text class="t-warn" x="58" y="1104">目標是灰產平台，不是金融機構。</text>
   </g>
 </svg>

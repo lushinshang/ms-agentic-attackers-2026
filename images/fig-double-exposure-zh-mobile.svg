@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img" aria-labelledby="s6m-title s6m-desc">
+  <title id="s6m-title">資料怎麼外洩第二次（案例 D：ARTEX）</title>
+  <desc id="s6m-desc">案例 D 概念鏈：研判源自西方金融機構的敏感資料（入侵途徑原文未交代），被放上攻擊者的 ARTEX 伺服器，由於該伺服器對外公開，造成無關第三方也能存取的第二次外洩，Microsoft DCU 已轉交執法機關。</desc>
+  <style>
+    .bg { fill: #f6f8fa; }
+    .box1 { fill: #e3f2f7; stroke: #0b6e99; stroke-width: 3; }
+    .box2 { fill: #f3eaf7; stroke: #5a2a75; stroke-width: 3; }
+    .box3 { fill: #fff4e5; stroke: #b45309; stroke-width: 3; }
+    .rail { stroke: #cbd5e1; stroke-width: 4; fill: none; opacity: 0.6; }
+    .d1 { stroke: #5a2a75; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s6Draw 0.65s ease-out 0.1s forwards; }
+    .d2 { stroke: #b45309; stroke-width: 4.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s6Draw 0.65s ease-out 0.8s forwards; }
+    .dot1 { fill: none; stroke: #9333ea; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0.18 0.82; stroke-dashoffset: 1; opacity: 0; animation: s6Flow 0.7s linear 0.15s 1 forwards; }
+    .dot2 { fill: none; stroke: #f59e0b; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0.18 0.82; stroke-dashoffset: 1; opacity: 0; animation: s6Flow 0.7s linear 0.85s 1 forwards; }
+    .f-end { opacity: 0.4; animation: s6Fade 0.45s ease-out 1.3s forwards; }
+    .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 32px; font-weight: 800; fill: #14202b; }
+    .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 500; fill: #4a5a68; }
+    .t-b1 { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #08536f; }
+    .t-b2 { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #5a2a75; }
+    .t-b3 { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 28px; font-weight: 700; fill: #8a4308; }
+    .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #14202b; }
+    .t-note { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #4a5a68; }
+    @keyframes s6Draw { to { stroke-dashoffset: 0; } }
+    @keyframes s6Flow { 0% { opacity: 1; stroke-dashoffset: 1; } 90% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+    @keyframes s6Fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .d1, .d2 { animation: none; stroke-dashoffset: 0; }
+      .dot1, .dot2 { animation: none; opacity: 0; }
+      .f-end { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="720" height="960" rx="18"/>
+  <text class="t-title" x="34" y="54">資料怎麼外洩第二次</text>
+  <text class="t-title" x="34" y="94">（案例 D：ARTEX）</text>
+  <text class="t-sub" x="34" y="134">偷走資料後沒關好自家伺服器</text>
+
+  <rect class="box1" x="34" y="168" width="652" height="140" rx="14"/>
+  <text class="t-b1" x="360" y="216" text-anchor="middle">① 受害端金融機構</text>
+  <text class="t-sm" x="360" y="256" text-anchor="middle">研判源自西方金融機構</text>
+  <text class="t-note" x="360" y="290" text-anchor="middle">【Microsoft 估算】</text>
+
+  <path class="rail" d="M360 308 L360 374"/>
+  <path class="d1" pathLength="1" d="M360 308 L360 374"/>
+  <path class="dot1" pathLength="1" d="M360 308 L360 374"/>
+  <polygon points="348,364 372,364 360,382" fill="#5a2a75"/>
+  <text class="t-note" x="382" y="352">入侵途徑未交代</text>
+
+  <rect class="box2" x="34" y="384" width="652" height="140" rx="14"/>
+  <text class="t-b2" x="360" y="432" text-anchor="middle">② 攻擊者 ARTEX 伺服器</text>
+  <text class="t-sm" x="360" y="472" text-anchor="middle">護照、銀行對帳單與 KYC</text>
+  <text class="t-note" x="360" y="506" text-anchor="middle">【直接觀察】數千份檔案</text>
+
+  <path class="rail" d="M360 524 L360 590"/>
+  <path class="d2" pathLength="1" d="M360 524 L360 590"/>
+  <path class="dot2" pathLength="1" d="M360 524 L360 590"/>
+  <polygon points="348,580 372,580 360,598" fill="#b45309"/>
+  <text class="t-b3" x="382" y="568">對外公開未設門禁</text>
+
+  <g class="f-end">
+    <rect class="box3" x="34" y="600" width="652" height="140" rx="14"/>
+    <text class="t-b3" x="360" y="648" text-anchor="middle">③ 公開暴露（二次外洩）</text>
+    <text class="t-sm" x="360" y="688" text-anchor="middle">無關第三方也可存取</text>
+    <text class="t-note" x="360" y="722" text-anchor="middle">DCU 已轉交執法機關</text>
+  </g>
+
+  <rect x="34" y="772" width="652" height="156" rx="12" fill="#e9eff4" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text class="t-sm" x="56" y="814">邊界提醒：1,925 萬筆摘要屬攻擊方自述，</text>
+  <text class="t-sm" x="56" y="852">未確認與數千份 PII 檔案為同一批資料；</text>
+  <text class="t-sm" x="56" y="890">與案例 A（$30）及案例 E 無關。</text>
+</svg>

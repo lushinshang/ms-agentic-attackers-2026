@@ -1,56 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="s3-title s3-desc">
   <title id="s3-title">$30 推論成本的兩組獨立比例尺（案例 A）</title>
-  <desc id="s3-desc">案例 A CyberStrikeAI 五天內估算推論費約 30 美元。上條顯示輸入 tokens：約 95% 命中快取、5% 未快取。下條顯示估算總費用：快取輸入佔 5 美元（16.7%），其餘未快取輸入與輸出約 25 美元（83.3%）。兩條分母不同，不可連線。</desc>
+  <desc id="s3-desc">案例 A CyberStrikeAI 五天內估算推論費約 30 美元。上條顯示輸入 tokens：約 95% 命中快取、5% 未快取。下條顯示估算總費用：快取輸入佔 5 美元（16.7%），其餘未快取輸入與輸出約 25 美元（83.3%）。兩條分母不同，不連線。</desc>
   <style>
     .bg { fill: #f6f8fa; }
     .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
     .bar-bg { fill: #e2e9ef; }
-    .bar-cache { fill: #0b6e99; }
-    .bar-miss { fill: #b45309; }
-    .bar-other { fill: #4a5a68; }
+    .b-cache1 { fill: none; stroke: #0b6e99; stroke-width: 42; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.75s ease-out 0.1s forwards; }
+    .b-miss1 { fill: none; stroke: #b45309; stroke-width: 42; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.4s ease-out 0.72s forwards; }
+    .b-cache2 { fill: none; stroke: #0b6e99; stroke-width: 42; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.45s ease-out 0.95s forwards; }
+    .b-other2 { fill: none; stroke: #4a5a68; stroke-width: 42; stroke-dasharray: 1; stroke-dashoffset: 1; animation: s3Grow 0.65s ease-out 1.25s forwards; }
+    .f-lbl { opacity: 0.35; animation: s3Fade 0.4s ease-out 1.45s forwards; }
     .t-title { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 26px; font-weight: 800; fill: #14202b; }
     .t-sub { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 500; fill: #4a5a68; }
     .t-bold { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 20px; font-weight: 700; fill: #14202b; }
-    .t-sm { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 600; fill: #14202b; }
     .t-white { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 19px; font-weight: 700; fill: #ffffff; }
     .t-warn { font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; font-size: 18px; font-weight: 700; fill: #8a4308; }
-    .s3-a { opacity: 0.35; animation: s3Fade 0.65s ease-out 0.1s forwards; }
-    .s3-b { opacity: 0.35; animation: s3Fade 0.65s ease-out 0.55s forwards; }
-    .s3-c { opacity: 0.35; animation: s3Fade 0.55s ease-out 1.05s forwards; }
-    @keyframes s3Fade { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes s3Grow { to { stroke-dashoffset: 0; } }
+    @keyframes s3Fade { to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .s3-a, .s3-b, .s3-c { animation: none; opacity: 1; }
+      .b-cache1, .b-miss1, .b-cache2, .b-other2 { animation: none; stroke-dashoffset: 0; }
+      .f-lbl { animation: none; opacity: 1; }
     }
   </style>
   <rect class="bg" x="0" y="0" width="1200" height="460" rx="16"/>
   <text class="t-title" x="38" y="48">快取不等於「省了 95% 的錢」（案例 A：CyberStrikeAI）</text>
   <text class="t-sub" x="38" y="78">兩組長條的分母不同，分開閱讀才不會誤算；模型配比為 deepseek-flash 62% 與 uncensored 變體 38%</text>
 
-  <!-- Bar 1: Input tokens (width 1000px: 950px cached, 50px uncached) -->
-  <g class="s3-a">
-    <rect class="panel" x="38" y="102" width="1124" height="122" rx="14"/>
-    <text class="t-bold" x="62" y="136">① 輸入 Tokens（總量近 16 億 tokens 內之輸入側）</text>
-    <rect class="bar-bg" x="62" y="152" width="1000" height="42" rx="8"/>
-    <rect class="bar-cache" x="62" y="152" width="950" height="42" rx="8"/>
-    <rect class="bar-miss" x="1012" y="152" width="50" height="42" rx="4"/>
-    <text class="t-white" x="537" y="180" text-anchor="middle">快取命中 ≈ 95%</text>
-    <text class="t-warn" x="1074" y="180">≈ 5%</text>
-  </g>
+  <!-- Bar 1: 1000px total (950px cached, 50px uncached) -->
+  <rect class="panel" x="38" y="102" width="1124" height="122" rx="14"/>
+  <text class="t-bold" x="62" y="136">① 輸入 Tokens（總量近 16 億 tokens 內之輸入側）</text>
+  <rect class="bar-bg" x="62" y="152" width="1000" height="42" rx="6"/>
+  <path class="b-cache1" pathLength="1" d="M62 173 L1012 173"/>
+  <path class="b-miss1" pathLength="1" d="M1012 173 L1062 173"/>
+  <text class="t-white f-lbl" x="537" y="180" text-anchor="middle">快取命中 ≈ 95%</text>
+  <text class="t-warn f-lbl" x="1074" y="180">≈ 5%</text>
 
-  <!-- Bar 2: Cost (width 1000px: $5 = 166.7px, $25 = 833.3px) -->
-  <g class="s3-b">
-    <rect class="panel" x="38" y="246" width="1124" height="122" rx="14"/>
-    <text class="t-bold" x="62" y="280">② 估算推論總成本（約 $30 USD／5 天・17,000+ 次呼叫）</text>
-    <rect class="bar-bg" x="62" y="296" width="1000" height="42" rx="8"/>
-    <rect class="bar-cache" x="62" y="296" width="167" height="42" rx="8"/>
-    <rect class="bar-other" x="229" y="296" width="833" height="42" rx="4"/>
-    <text class="t-white" x="145" y="324" text-anchor="middle">$5 (16.7%)</text>
-    <text class="t-white" x="646" y="324" text-anchor="middle">其餘（未快取輸入＋輸出，本文未再拆分）≈ $25 (83.3%)</text>
-  </g>
+  <!-- Bar 2: 1000px total ($5 = 167px, $25 = 833px) -->
+  <rect class="panel" x="38" y="246" width="1124" height="122" rx="14"/>
+  <text class="t-bold" x="62" y="280">② 估算推論總成本（約 $30 USD／5 天・17,000+ 次呼叫）</text>
+  <rect class="bar-bg" x="62" y="296" width="1000" height="42" rx="6"/>
+  <path class="b-cache2" pathLength="1" d="M62 317 L229 317"/>
+  <path class="b-other2" pathLength="1" d="M229 317 L1062 317"/>
+  <text class="t-white f-lbl" x="145" y="324" text-anchor="middle">$5 (16.7%)</text>
+  <text class="t-white f-lbl" x="646" y="324" text-anchor="middle">其餘（未快取輸入＋輸出，原文未再拆分）≈ $25 (83.3%)</text>
 
   <!-- Footnote -->
-  <g class="s3-c">
-    <rect x="38" y="388" width="1124" height="52" rx="10" fill="#fff4e5" stroke="#e3b278" stroke-width="2"/>
-    <text class="t-warn" x="60" y="421">註：約 $30 僅為 Microsoft 估算之推論費，不含伺服器、代理、人力與失敗重跑成本；25 個目標不等於攻破數。</text>
-  </g>
+  <rect x="38" y="388" width="1124" height="52" rx="10" fill="#fff4e5" stroke="#e3b278" stroke-width="2"/>
+  <text class="t-warn" x="60" y="421">註：約 $30 僅為 Microsoft 估算之推論費，未涵蓋伺服器、代理與人力成本；25 個目標不等於攻破數。</text>
 </svg>
